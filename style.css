@@ -1,0 +1,1851 @@
+/*=========================================
+Weather World Pro
+style.css - Part 1
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:linear-gradient(135deg,#8B0000,#B22222,#DC143C);
+
+    color:#fff;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+}
+
+/*==============================
+Scrollbar
+==============================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#450000;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ff4444;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#FFD700;
+
+}
+
+/*==============================
+Background
+==============================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at top,#ff6b6b44,transparent 40%),
+
+    radial-gradient(circle at bottom,#ffffff10,transparent 35%);
+
+    z-index:-20;
+
+}
+
+/*==============================
+Animated Clouds
+==============================*/
+
+.cloud{
+
+    position:fixed;
+
+    width:250px;
+
+    height:80px;
+
+    background:rgba(255,255,255,.18);
+
+    border-radius:100px;
+
+    filter:blur(2px);
+
+    z-index:-10;
+
+}
+
+.cloud::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:90px;
+
+    height:90px;
+
+    background:inherit;
+
+    border-radius:50%;
+
+    top:-35px;
+
+    left:40px;
+
+}
+
+.cloud::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+
+    height:120px;
+
+    background:inherit;
+
+    border-radius:50%;
+
+    top:-55px;
+
+    right:35px;
+
+}
+
+.cloud1{
+
+    top:70px;
+
+    left:-300px;
+
+    animation:cloudMove 50s linear infinite;
+
+}
+
+.cloud2{
+
+    top:220px;
+
+    left:-500px;
+
+    animation:cloudMove 65s linear infinite;
+
+}
+
+.cloud3{
+
+    top:420px;
+
+    left:-350px;
+
+    animation:cloudMove 80s linear infinite;
+
+}
+
+@keyframes cloudMove{
+
+    from{
+
+        transform:translateX(-300px);
+
+    }
+
+    to{
+
+        transform:translateX(1800px);
+
+    }
+
+}
+
+/*==============================
+Rain Animation
+==============================*/
+
+.rain{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+
+    linear-gradient(transparent 70%,rgba(255,255,255,.45));
+
+    background-size:2px 25px;
+
+    opacity:.25;
+
+    animation:rain 0.4s linear infinite;
+
+    z-index:-8;
+
+}
+
+@keyframes rain{
+
+    from{
+
+        background-position:0 0;
+
+    }
+
+    to{
+
+        background-position:-20px 120px;
+
+    }
+
+}
+
+/*==============================
+Snow Animation
+==============================*/
+
+.snow{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:radial-gradient(white 2px,transparent 3px);
+
+    background-size:80px 80px;
+
+    opacity:.2;
+
+    animation:snow 18s linear infinite;
+
+    z-index:-7;
+
+}
+
+@keyframes snow{
+
+    from{
+
+        background-position:0 0;
+
+    }
+
+    to{
+
+        background-position:100px 800px;
+
+    }
+
+}
+
+/*==============================
+Lightning
+==============================*/
+
+.lightning{
+
+    position:fixed;
+
+    inset:0;
+
+    background:white;
+
+    opacity:0;
+
+    animation:flash 10s infinite;
+
+    z-index:-6;
+
+}
+
+@keyframes flash{
+
+    0%,96%,100%{
+
+        opacity:0;
+
+    }
+
+    97%{
+
+        opacity:.7;
+
+    }
+
+    98%{
+
+        opacity:0;
+
+    }
+
+    99%{
+
+        opacity:.35;
+
+    }
+
+}
+
+/*==============================
+Loader
+==============================*/
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#111;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:25px;
+
+    z-index:9999;
+
+}
+
+.loader-circle{
+
+    width:90px;
+
+    height:90px;
+
+    border:8px solid rgba(255,255,255,.2);
+
+    border-top:8px solid #FFD700;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+    100%{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/*==============================
+Header
+==============================*/
+
+header{
+
+    width:100%;
+
+    padding:20px 8%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    backdrop-filter:blur(18px);
+
+    background:rgba(0,0,0,.2);
+
+    z-index:1000;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.logo i{
+
+    font-size:38px;
+
+    color:#FFD700;
+
+}
+
+.logo h2{
+
+    font-size:30px;
+
+}
+
+nav{
+
+    display:flex;
+
+    gap:35px;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    transition:.4s;
+
+}
+
+nav a:hover{
+
+    color:#FFD700;
+
+}
+
+/*==============================
+Hero Section
+==============================*/
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:120px 20px 50px;
+
+}
+
+.hero h1{
+
+    font-size:70px;
+
+    margin-bottom:20px;
+
+    text-shadow:0 0 20px rgba(255,255,255,.25);
+
+}
+
+.hero p{
+
+    max-width:850px;
+
+    font-size:20px;
+
+    line-height:35px;
+
+    margin-bottom:40px;
+
+}
+
+.search-box{
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+}
+
+.search-box input{
+
+    width:350px;
+
+    height:60px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:50px;
+
+    padding:0 25px;
+
+    font-size:18px;
+
+}
+
+.search-box button{
+
+    height:60px;
+
+    padding:0 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#FFD700;
+
+    color:#111;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.4s;
+
+}
+
+.search-box button:hover{
+
+    transform:translateY(-4px);
+
+    background:#fff;
+
+}
+
+.live-info{
+
+    margin-top:35px;
+
+}
+
+.clock-box{
+
+    background:rgba(255,255,255,.12);
+
+    padding:25px 40px;
+
+    border-radius:20px;
+
+    backdrop-filter:blur(15px);
+
+}
+
+#clock{
+
+    font-size:40px;
+
+    margin-bottom:10px;
+
+}
+
+#date{
+
+    font-size:18px;
+
+    color:#eee;
+
+}
+    /*=========================================
+Weather World Pro
+style.css - Part 2
+=========================================*/
+
+/*==============================
+Section Title
+==============================*/
+
+.section-title{
+
+    text-align:center;
+
+    font-size:42px;
+
+    margin:80px 0 50px;
+
+    font-weight:700;
+
+    color:#fff;
+
+}
+
+.section-title i{
+
+    color:#FFD700;
+
+    margin-right:10px;
+
+}
+
+/*==============================
+Current Weather
+==============================*/
+
+.weather-container{
+
+    width:90%;
+
+    margin:auto;
+
+    margin-top:50px;
+
+}
+
+.weather-card{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,.3);
+
+    transition:.5s;
+
+}
+
+.weather-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.weather-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:30px;
+
+}
+
+.weather-top img{
+
+    width:170px;
+
+    animation:floatIcon 3s ease-in-out infinite;
+
+}
+
+@keyframes floatIcon{
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+}
+
+#cityName{
+
+    font-size:42px;
+
+    margin-bottom:10px;
+
+}
+
+#temperature{
+
+    font-size:70px;
+
+    color:#FFD700;
+
+}
+
+#description{
+
+    font-size:26px;
+
+    margin:15px 0;
+
+}
+
+/*==============================
+Weather Information
+==============================*/
+
+.weather-info{
+
+    margin-top:40px;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+    gap:25px;
+
+}
+
+.info{
+
+    background:rgba(255,255,255,.08);
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    transition:.4s;
+
+}
+
+.info:hover{
+
+    transform:translateY(-8px);
+
+    background:rgba(255,255,255,.18);
+
+}
+
+.info i{
+
+    font-size:34px;
+
+    color:#FFD700;
+
+    margin-bottom:15px;
+
+}
+
+.info h4{
+
+    margin-bottom:10px;
+
+}
+
+.info p{
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+/*==============================
+Weather Alert
+==============================*/
+
+.alert-section{
+
+    width:90%;
+
+    margin:40px auto;
+
+}
+
+#weatherAlert{
+
+    background:#FFD700;
+
+    color:#111;
+
+    padding:18px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+    50%{
+
+        transform:scale(1.02);
+
+    }
+
+}
+
+/*==============================
+Hourly Forecast
+==============================*/
+
+.forecast-container{
+
+    width:90%;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+
+    gap:25px;
+
+}
+
+.forecast-card{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:25px;
+
+    text-align:center;
+
+    transition:.5s;
+
+}
+
+.forecast-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.forecast-card img{
+
+    width:80px;
+
+    margin:15px auto;
+
+}
+
+.forecast-card h3{
+
+    font-size:20px;
+
+}
+
+.forecast-card h4{
+
+    margin:15px 0;
+
+    font-size:28px;
+
+    color:#FFD700;
+
+}
+
+/*==============================
+Weekly Forecast
+==============================*/
+
+.weekly-weather{
+
+    width:90%;
+
+    margin:80px auto;
+
+}
+
+.weekly-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+
+    gap:20px;
+
+}
+
+.day-card{
+
+    background:rgba(255,255,255,.12);
+
+    border-radius:25px;
+
+    backdrop-filter:blur(15px);
+
+    text-align:center;
+
+    padding:25px;
+
+    transition:.5s;
+
+}
+
+.day-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.day-card img{
+
+    width:70px;
+
+    margin:15px auto;
+
+}
+
+.day-card h2{
+
+    color:#FFD700;
+
+    margin:15px 0;
+
+}
+
+.day-card p{
+
+    font-size:18px;
+
+}
+/*=========================================
+Weather World Pro
+style.css - Part 3
+=========================================*/
+
+/*==============================
+Weather Highlights
+==============================*/
+
+.weather-highlights{
+
+    width:90%;
+
+    margin:80px auto;
+
+}
+
+.highlight-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+.highlight-card{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    text-align:center;
+
+    transition:.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+}
+
+.highlight-card:hover{
+
+    transform:translateY(-10px) scale(1.03);
+
+}
+
+.highlight-card i{
+
+    font-size:45px;
+
+    color:#FFD700;
+
+    margin-bottom:15px;
+
+}
+
+.highlight-card h3{
+
+    font-size:22px;
+
+    margin-bottom:10px;
+
+}
+
+.highlight-card p{
+
+    font-size:26px;
+
+    font-weight:600;
+
+}
+
+/*==============================
+Weather Tips
+==============================*/
+
+.tips-section{
+
+    width:90%;
+
+    margin:80px auto;
+
+}
+
+.tips-box{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    padding:35px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    font-size:24px;
+
+    line-height:40px;
+
+    animation:tipGlow 3s infinite;
+
+}
+
+@keyframes tipGlow{
+
+    50%{
+
+        box-shadow:0 0 25px rgba(255,215,0,.6);
+
+    }
+
+}
+
+/*==============================
+Weather Quote
+==============================*/
+
+.quote-section{
+
+    width:90%;
+
+    margin:70px auto;
+
+}
+
+#quote{
+
+    background:linear-gradient(135deg,#ff512f,#dd2476);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    font-size:28px;
+
+    font-weight:600;
+
+}
+
+/*==============================
+Weather News
+==============================*/
+
+.news-container{
+
+    width:90%;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+}
+
+.news-card{
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    transition:.4s;
+
+}
+
+.news-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.news-card i{
+
+    font-size:45px;
+
+    color:#FFD700;
+
+    margin-bottom:20px;
+
+}
+
+.news-card h3{
+
+    margin-bottom:15px;
+
+}
+
+.news-card p{
+
+    line-height:30px;
+
+}
+
+/*==============================
+Action Buttons
+==============================*/
+
+.action-buttons{
+
+    width:90%;
+
+    margin:80px auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.action-buttons button{
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    background:#FFD700;
+
+    color:#111;
+
+    transition:.4s;
+
+}
+
+.action-buttons button:hover{
+
+    transform:translateY(-5px);
+
+    background:white;
+
+}
+
+/*==============================
+Contact
+==============================*/
+
+.contact-section{
+
+    width:90%;
+
+    margin:80px auto;
+
+    text-align:center;
+
+}
+
+.contact-section p{
+
+    margin:15px 0;
+
+    font-size:22px;
+
+}
+
+/*==============================
+Footer
+==============================*/
+
+footer{
+
+    background:#111;
+
+    margin-top:80px;
+
+    padding:50px 20px;
+
+    text-align:center;
+
+}
+
+footer h2{
+
+    color:#FFD700;
+
+    margin-bottom:15px;
+
+}
+
+footer p{
+
+    margin:10px 0;
+
+}
+
+.footer-social{
+
+    margin:25px 0;
+
+}
+
+.footer-social a{
+
+    color:white;
+
+    font-size:28px;
+
+    margin:0 12px;
+
+    transition:.3s;
+
+}
+
+.footer-social a:hover{
+
+    color:#FFD700;
+
+}
+
+/*==============================
+Scroll Top Button
+==============================*/
+
+#topBtn{
+
+    position:fixed;
+
+    bottom:30px;
+
+    right:30px;
+
+    width:55px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#FFD700;
+
+    color:#111;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    display:none;
+
+    transition:.4s;
+
+    z-index:999;
+
+}
+
+#topBtn:hover{
+
+    transform:scale(1.1);
+
+}
+
+/*==============================
+Loading & Error
+==============================*/
+
+#loading{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    background:#FFD700;
+
+    color:#111;
+
+    padding:15px 25px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+}
+
+#error{
+
+    position:fixed;
+
+    top:80px;
+
+    right:20px;
+
+    background:#ff1744;
+
+    color:white;
+
+    padding:15px 25px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+}
+/*=========================================
+Weather World Pro
+style.css - Part 4 (Final)
+=========================================*/
+
+/*==============================
+Responsive Design
+==============================*/
+
+@media (max-width:1200px){
+
+.hero h1{
+
+font-size:55px;
+
+}
+
+.weather-top{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+}
+
+@media (max-width:992px){
+
+header{
+
+flex-direction:column;
+
+gap:20px;
+
+padding:20px;
+
+}
+
+nav{
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:20px;
+
+}
+
+.hero h1{
+
+font-size:45px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+}
+
+.search-box{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.search-box input{
+
+width:100%;
+
+max-width:450px;
+
+}
+
+.search-box button{
+
+width:220px;
+
+}
+
+.weather-info{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.highlight-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media (max-width:768px){
+
+.hero{
+
+padding-top:160px;
+
+}
+
+.hero h1{
+
+font-size:36px;
+
+}
+
+.hero p{
+
+font-size:16px;
+
+line-height:28px;
+
+}
+
+.weather-info{
+
+grid-template-columns:1fr;
+
+}
+
+.highlight-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.forecast-container{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.weekly-container{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.news-container{
+
+grid-template-columns:1fr;
+
+}
+
+.action-buttons{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.action-buttons button{
+
+width:250px;
+
+}
+
+footer h2{
+
+font-size:28px;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.hero h1{
+
+font-size:30px;
+
+}
+
+.logo h2{
+
+font-size:22px;
+
+}
+
+.logo i{
+
+font-size:28px;
+
+}
+
+nav a{
+
+font-size:15px;
+
+}
+
+.search-box input{
+
+height:55px;
+
+font-size:16px;
+
+}
+
+.search-box button{
+
+height:55px;
+
+font-size:16px;
+
+}
+
+.weather-top img{
+
+width:120px;
+
+}
+
+#temperature{
+
+font-size:50px;
+
+}
+
+.section-title{
+
+font-size:30px;
+
+}
+
+.forecast-container{
+
+grid-template-columns:1fr;
+
+}
+
+.weekly-container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/*==============================
+Glass Hover Effect
+==============================*/
+
+.weather-card,
+.forecast-card,
+.day-card,
+.highlight-card,
+.news-card,
+.info{
+
+border:1px solid rgba(255,255,255,.15);
+
+}
+
+.weather-card:hover,
+.forecast-card:hover,
+.day-card:hover,
+.highlight-card:hover,
+.news-card:hover,
+.info:hover{
+
+box-shadow:
+
+0 0 25px rgba(255,255,255,.25),
+
+0 0 50px rgba(255,215,0,.25);
+
+}
+
+/*==============================
+Floating Animation
+==============================*/
+
+@keyframes floating{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+.forecast-card{
+
+animation:floating 5s ease-in-out infinite;
+
+}
+
+.day-card{
+
+animation:floating 6s ease-in-out infinite;
+
+}
+
+.highlight-card{
+
+animation:floating 4s ease-in-out infinite;
+
+}
+
+/*==============================
+Button Animation
+==============================*/
+
+button{
+
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:translateY(-6px) scale(1.05);
+
+box-shadow:0 0 20px rgba(255,215,0,.7);
+
+}
+
+/*==============================
+Image Animation
+==============================*/
+
+img{
+
+transition:.4s;
+
+}
+
+img:hover{
+
+transform:scale(1.1) rotate(3deg);
+
+}
+
+/*==============================
+Particles
+==============================*/
+
+.particle{
+
+position:fixed;
+
+width:6px;
+
+height:6px;
+
+background:white;
+
+border-radius:50%;
+
+opacity:.4;
+
+animation:particleMove linear infinite;
+
+}
+
+@keyframes particleMove{
+
+0%{
+
+transform:translateY(100vh);
+
+}
+
+100%{
+
+transform:translateY(-100px);
+
+}
+
+}
+
+/*==============================
+Night Mode
+==============================*/
+
+body.night{
+
+background:linear-gradient(135deg,#050816,#101b35,#1b2a49);
+
+transition:1s;
+
+}
+
+/*==============================
+Sunny Theme
+==============================*/
+
+body.sunny{
+
+background:linear-gradient(135deg,#ff512f,#f09819);
+
+}
+
+/*==============================
+Cloudy Theme
+==============================*/
+
+body.cloudy{
+
+background:linear-gradient(135deg,#485563,#29323c);
+
+}
+
+/*==============================
+Rain Theme
+==============================*/
+
+body.rainy{
+
+background:linear-gradient(135deg,#283e51,#4b79a1);
+
+}
+
+/*==============================
+Snow Theme
+==============================*/
+
+body.snowy{
+
+background:linear-gradient(135deg,#83a4d4,#b6fbff);
+
+}
+
+/*==============================
+Storm Theme
+==============================*/
+
+body.storm{
+
+background:linear-gradient(135deg,#232526,#414345);
+
+}
+
+/*==============================
+Selection
+==============================*/
+
+::selection{
+
+background:#FFD700;
+
+color:#111;
+
+}
+
+/*==============================
+Smooth Fade Animation
+==============================*/
+
+.fade-in{
+
+animation:fadeIn 1s ease;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/*==============================
+End of CSS
+==============================*/

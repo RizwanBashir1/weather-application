@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Weather World Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Background Effects -->
+
+<div class="background"></div>
+
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+
+<div class="rain"></div>
+<div class="snow"></div>
+<div class="lightning"></div>
+
+<!-- Loader -->
+
+<div id="loader">
+
+<div class="loader-circle"></div>
+
+<h2>Loading Weather World...</h2>
+
+</div>
+
+<!-- Header -->
+
+<header>
+
+<div class="logo">
+
+<i class="fa-solid fa-cloud-sun"></i>
+
+<h2>Weather World Pro</h2>
+
+</div>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#forecast">Forecast</a>
+
+<a href="#highlights">Highlights</a>
+
+<a href="#contact">Contact</a>
+
+</nav>
+
+</header>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+<h1>Worldwide Live Weather Forecast</h1>
+
+<p>
+
+Search any city in the world and get real-time weather updates,
+hourly forecast, weekly forecast, humidity, wind speed,
+sunrise, sunset and much more.
+
+</p>
+
+<div class="search-box">
+
+<input
+type="text"
+id="city"
+placeholder="Enter City Name...">
+
+<button id="searchBtn">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+</div>
+
+<div class="live-info">
+
+<div class="clock-box">
+
+<h3 id="clock">00:00:00</h3>
+
+<p id="date">Loading Date...</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Current Weather -->
+
+<section class="weather-container">
+
+<div class="weather-card">
+
+<div class="weather-top">
+
+<div>
+
+<h2 id="cityName">Islamabad</h2>
+
+<h1 id="temperature">25°C</h1>
+
+<h3 id="description">Clear Sky</h3>
+
+<p>
+
+Country:
+<span id="country">PK</span>
+
+</p>
+
+<p>
+
+Timezone:
+<span id="timezone">GMT +5</span>
+
+</p>
+
+</div>
+
+<div>
+
+<img
+id="weatherIcon"
+src="images/sunny.png"
+alt="Weather Icon">
+
+</div>
+
+</div>
+
+<div class="weather-info">
+
+<div class="info">
+
+<i class="fa-solid fa-droplet"></i>
+
+<h4>Humidity</h4>
+
+<p id="humidity">60%</p>
+
+</div>
+
+<div class="info">
+
+<i class="fa-solid fa-wind"></i>
+
+<h4>Wind</h4>
+
+<p id="wind">10 km/h</p>
+
+</div>
+
+<div class="info">
+
+<i class="fa-solid fa-gauge-high"></i>
+
+<h4>Pressure</h4>
+
+<p id="pressure">1012 hPa</p>
+
+</div>
+
+<div class="info">
+
+<i class="fa-solid fa-eye"></i>
+
+<h4>Visibility</h4>
+
+<p id="visibility">10 km</p>
+
+</div>
+
+<div class="info">
+
+<i class="fa-solid fa-temperature-high"></i>
+
+<h4>Feels Like</h4>
+
+<p id="feels">27°C</p>
+
+</div>
+
+<div class="info">
+
+<i class="fa-solid fa-sun"></i>
+
+<h4>UV Index</h4>
+
+<p id="uv">5</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Weather Alert -->
+
+<section class="alert-section">
+
+<div id="weatherAlert">
+
+☀ Weather Alert will appear here...
+
+</div>
+
+</section>
+
+<!-- Today's Hourly Forecast -->
+
+<section id="forecast" class="hourly-forecast">
+
+<h2 class="section-title">
+
+<i class="fa-solid fa-clock"></i>
+
+Today's Forecast
+
+</h2>
+
+<div class="forecast-container">
+
+<div class="forecast-card">
+
+<h3 id="hour1">09:00 AM</h3>
+
+<img id="hourIcon1" src="images/sunny.png">
+
+<h4 id="temp1">30°C</h4>
+
+<p id="desc1">Sunny</p>
+
+</div>
+
+<div class="forecast-card">
+
+<h3 id="hour2">12:00 PM</h3>
+
+<img id="hourIcon2" src="images/cloudy.png">
+
+<h4 id="temp2">32°C</h4>
+
+<p id="desc2">Cloudy</p>
+
+</div>
+
+<div class="forecast-card">
+
+<h3 id="hour3">03:00 PM</h3>
+
+<img id="hourIcon3" src="images/rain.png">
+
+<h4 id="temp3">28°C</h4>
+
+<p id="desc3">Rain</p>
+
+</div>
+
+<div class="forecast-card">
+
+<h3 id="hour4">06:00 PM</h3>
+
+<img id="hourIcon4" src="images/storm.png">
+
+<h4 id="temp4">26°C</h4>
+
+<p id="desc4">Storm</p>
+
+</div>
+
+<div class="forecast-card">
+
+<h3 id="hour5">09:00 PM</h3>
+
+<img id="hourIcon5" src="images/moon.png">
+
+<h4 id="temp5">22°C</h4>
+
+<p id="desc5">Clear</p>
+
+</div>
+
+</div>
+
+</section>
+<!-- ===========================
+7 Days Forecast
+=========================== -->
+
+<section id="weekly" class="weekly-weather">
+
+    <h2 class="section-title">
+        <i class="fa-solid fa-calendar-days"></i>
+        7 Days Forecast
+    </h2>
+
+    <div class="weekly-container">
+
+        <div class="day-card">
+            <h3 id="day1">Monday</h3>
+            <img id="dayIcon1" src="images/sunny.png" alt="Sunny">
+            <h2 id="dayTemp1">32°C</h2>
+            <p id="dayDesc1">Sunny</p>
+        </div>
+
+        <div class="day-card">
+            <h3 id="day2">Tuesday</h3>
+            <img id="dayIcon2" src="images/cloudy.png" alt="Cloudy">
+            <h2 id="dayTemp2">30°C</h2>
+            <p id="dayDesc2">Cloudy</p>
+        </div>
+
+        <div class="day-card">
+            <h3 id="day3">Wednesday</h3>
+            <img id="dayIcon3" src="images/rain.png" alt="Rain">
+            <h2 id="dayTemp3">27°C</h2>
+            <p id="dayDesc3">Rain</p>
+        </div>
+
+        <div class="day-card">
+            <h3 id="day4">Thursday</h3>
+            <img id="dayIcon4" src="images/storm.png" alt="Storm">
+            <h2 id="dayTemp4">25°C</h2>
+            <p id="dayDesc4">Storm</p>
+        </div>
+
+        <div class="day-card">
+            <h3 id="day5">Friday</h3>
+            <img id="dayIcon5" src="images/snow.png" alt="Snow">
+            <h2 id="dayTemp5">18°C</h2>
+            <p id="dayDesc5">Snow</p>
+        </div>
+
+        <div class="day-card">
+            <h3 id="day6">Saturday</h3>
+            <img id="dayIcon6" src="images/cloudy.png" alt="Cloudy">
+            <h2 id="dayTemp6">29°C</h2>
+            <p id="dayDesc6">Cloudy</p>
+        </div>
+
+        <div class="day-card">
+            <h3 id="day7">Sunday</h3>
+            <img id="dayIcon7" src="images/sunny.png" alt="Sunny">
+            <h2 id="dayTemp7">33°C</h2>
+            <p id="dayDesc7">Sunny</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+Weather Highlights
+=========================== -->
+
+<section id="highlights" class="weather-highlights">
+
+<h2 class="section-title">
+<i class="fa-solid fa-cloud-sun-rain"></i>
+Today's Highlights
+</h2>
+
+<div class="highlight-grid">
+
+<div class="highlight-card">
+<i class="fa-solid fa-sun"></i>
+<h3>Sunrise</h3>
+<p id="sunrise">05:18 AM</p>
+</div>
+
+<div class="highlight-card">
+<i class="fa-solid fa-moon"></i>
+<h3>Sunset</h3>
+<p id="sunset">07:15 PM</p>
+</div>
+
+<div class="highlight-card">
+<i class="fa-solid fa-smog"></i>
+<h3>Air Quality</h3>
+<p id="airQuality">Good</p>
+</div>
+
+<div class="highlight-card">
+<i class="fa-solid fa-temperature-three-quarters"></i>
+<h3>Feels Like</h3>
+<p id="feelsLike">31°C</p>
+</div>
+
+<div class="highlight-card">
+<i class="fa-solid fa-water"></i>
+<h3>Humidity</h3>
+<p id="humidity2">60%</p>
+</div>
+
+<div class="highlight-card">
+<i class="fa-solid fa-wind"></i>
+<h3>Wind Speed</h3>
+<p id="wind2">15 km/h</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+Weather Tips
+=========================== -->
+
+<section class="tips-section">
+
+<h2 class="section-title">
+<i class="fa-solid fa-lightbulb"></i>
+Weather Tips
+</h2>
+
+<div class="tips-box" id="tips">
+Always check the forecast before travelling.
+</div>
+
+</section>
+
+<!-- ===========================
+Weather Quote
+=========================== -->
+
+<section class="quote-section">
+
+<div id="quote">
+Welcome to Weather World Pro 🌍
+</div>
+
+</section>
+
+<!-- ===========================
+Weather News
+=========================== -->
+
+<section class="news-section">
+
+<h2 class="section-title">
+Latest Weather News
+</h2>
+
+<div class="news-container">
+
+<div class="news-card">
+<i class="fa-solid fa-cloud-bolt"></i>
+<h3>Storm Alert</h3>
+<p>Heavy thunderstorms are expected in northern regions this week.</p>
+</div>
+
+<div class="news-card">
+<i class="fa-solid fa-cloud-rain"></i>
+<h3>Rain Forecast</h3>
+<p>Rainfall is expected in several cities over the next few days.</p>
+</div>
+
+<div class="news-card">
+<i class="fa-solid fa-temperature-full"></i>
+<h3>Heat Wave</h3>
+<p>Southern areas may experience temperatures above 40°C.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+Action Buttons
+=========================== -->
+
+<section class="action-buttons">
+
+<button id="refreshBtn">
+<i class="fa-solid fa-rotate"></i>
+Refresh Weather
+</button>
+
+<button id="copyBtn">
+<i class="fa-solid fa-copy"></i>
+Copy Weather
+</button>
+
+<button id="shareBtn">
+<i class="fa-solid fa-share-nodes"></i>
+Share
+</button>
+
+</section>
+
+<!-- ===========================
+Contact
+=========================== -->
+
+<section id="contact" class="contact-section">
+
+<h2 class="section-title">
+Contact Us
+</h2>
+
+<p>Email : weatherworld@email.com</p>
+
+<p>Phone : +92 300 1234567</p>
+
+</section>
+
+<!-- ===========================
+Footer
+=========================== -->
+
+<footer>
+
+<h2>
+<i class="fa-solid fa-cloud-sun"></i>
+Weather World Pro
+</h2>
+
+<p>
+Worldwide Live Weather Forecast Website
+</p>
+
+<div class="footer-social">
+
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-linkedin"></i></a>
+
+<a href="#"><i class="fab fa-github"></i></a>
+
+</div>
+
+<p>
+© 2026 Weather World Pro | All Rights Reserved
+</p>
+
+</footer>
+
+<!-- Scroll Top -->
+
+<button id="topBtn">
+<i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- Loading & Error -->
+
+<div id="loading" style="display:none;">
+Loading...
+</div>
+
+<div id="error" style="display:none;"></div>
+
+<!-- JavaScript -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
